@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQAC - Projects Showcase</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Main Wrapper that gets blurred when modal is open -->
+    <div id="app-wrapper">
+        
+        <!-- Floating Theme Toggle Button (Sidebar removed as requested) -->
+        <button id="theme-toggle-btn" class="theme-toggle-floating" aria-label="Toggle Theme">
+            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+        </button>
+
+        <!-- Main Workspace Content -->
+        <main class="main-content">
+            
+            <!-- Top Header with Brand and Category Filter -->
+            <header class="portfolio-header">
+                <div class="brand-badge">SQAC PROJECT LAB</div>
+                <h1 class="portfolio-title">Selected Projects</h1>
+                <p class="portfolio-tagline">Exploring quality boundaries through engineering, automation, and design.</p>
+            </header>
+
+            <!-- Staggered Projects Grid -->
+            <section class="projects-grid" id="projects-grid">
+                <!-- Rendered dynamically via app.js -->
+            </section>
+
+            <!-- Footer (SQAC Styled) -->
+            <footer class="portfolio-footer">
+                <div class="footer-logo">
+                    <span class="sqac-wordmark">SQAC</span>
+                </div>
+                <div class="footer-meta">
+                    <p>&copy; 2026 SQAC. Where Code Meets Quality.</p>
+                    <div class="footer-links">
+                        <a href="#">Privacy</a>
+                        <a href="#">Code of Conduct</a>
+                        <a href="#">Brand Kit</a>
+                    </div>
+                </div>
+            </footer>
+        </main>
+
+    </div>
+
+    <!-- Immersive Full-Screen Project Showcase -->
+    <div id="project-showcase" class="project-showcase" role="dialog" aria-hidden="true">
+        <!-- Smooth background backdrop overlay -->
+        <div class="showcase-backdrop"></div>
+        
+        <!-- Floating Close Button -->
+        <button id="close-showcase-btn" class="close-showcase-btn" aria-label="Close Showcase">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+            <span class="close-text">Back to Projects</span>
+        </button>
+
+        <!-- Scrollable Showcase Content Container -->
+        <div class="showcase-scroll-container" id="showcase-scroll-container">
+            
+            <!-- Hero Section -->
+            <section class="sc-section sc-hero" id="showcase-hero">
+                <div class="sc-hero-bg">
+                    <img id="showcase-hero-img" src="" alt="Hero Banner">
+                    <div class="sc-hero-overlay"></div>
+                </div>
+                <div class="sc-hero-content">
+                    <span class="sc-category-badge" id="showcase-hero-category"></span>
+                    <h1 class="sc-hero-title" id="showcase-hero-title"></h1>
+                    <p class="sc-hero-tagline" id="showcase-hero-tagline"></p>
+                    
+                    <div class="sc-hero-meta-row">
+                        <!-- Tech Badges Summary -->
+                        <div class="sc-hero-tech-badges" id="showcase-hero-tech"></div>
+                        <!-- Team Avatars Summary -->
+                        <div class="sc-hero-team-summary" id="showcase-hero-team"></div>
+                    </div>
+
+                    <div class="sc-hero-actions">
+                        <a href="#" target="_blank" class="sc-btn sc-btn-primary" id="showcase-github-btn">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                            GitHub Repository
+                        </a>
+                        <a href="#" target="_blank" class="sc-btn sc-btn-secondary" id="showcase-demo-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            Live Demo
+                        </a>
+                    </div>
+
+                    <div class="sc-scroll-indicator">
+                        <span class="sc-scroll-text">Scroll to Explore</span>
+                        <div class="sc-scroll-arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 1 — Overview -->
+            <section class="sc-section sc-overview reveal-on-scroll" id="showcase-overview">
+                <div class="sc-container">
+                    <div class="sc-grid sc-grid-2col">
+                        <div class="sc-content-left animate-slide-left">
+                            <span class="sc-section-label">01 // OVERVIEW</span>
+                            <h2 class="sc-section-title">The Project Scope</h2>
+                            <p class="sc-description-text" id="showcase-overview-desc"></p>
+                        </div>
+                        <div class="sc-media-right animate-slide-right parallax-parent">
+                            <div class="sc-parallax-img-wrapper">
+                                <img class="sc-parallax-img" id="showcase-overview-img" src="" alt="Overview Banner">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2 — Problem Statement -->
+            <section class="sc-section sc-problem reveal-on-scroll" id="showcase-problem">
+                <div class="sc-container">
+                    <div class="sc-grid sc-grid-2col reverse">
+                        <div class="sc-media-left animate-slide-left">
+                            <div class="sc-illustration-wrapper">
+                                <img id="showcase-problem-img" src="" alt="Problem Illustration">
+                            </div>
+                        </div>
+                        <div class="sc-content-right animate-slide-right">
+                            <span class="sc-section-label">02 // PROBLEM STATEMENT</span>
+                            <h2 class="sc-section-title">What problem does this solve?</h2>
+                            <p class="sc-description-text" id="showcase-problem-desc"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3 — Features -->
+            <section class="sc-section sc-features reveal-on-scroll" id="showcase-features">
+                <div class="sc-container">
+                    <div class="sc-center-header">
+                        <span class="sc-section-label">03 // KEY FEATURES</span>
+                        <h2 class="sc-section-title">Core Capabilities</h2>
+                    </div>
+                    <div class="sc-features-grid" id="showcase-features-list">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4 — Project Gallery -->
+            <section class="sc-section sc-gallery reveal-on-scroll" id="showcase-gallery">
+                <div class="sc-container">
+                    <div class="sc-center-header">
+                        <span class="sc-section-label">04 // INTERFACE GALLERY</span>
+                        <h2 class="sc-section-title">Visual Showcase</h2>
+                    </div>
+                    <div class="sc-gallery-grid" id="showcase-gallery-list">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5 — Technologies Used -->
+            <section class="sc-section sc-tech reveal-on-scroll" id="showcase-tech">
+                <div class="sc-container">
+                    <div class="sc-center-header">
+                        <span class="sc-section-label">05 // TECH STACK</span>
+                        <h2 class="sc-section-title">Built with Modern Tools</h2>
+                    </div>
+                    <div class="sc-tech-badges-flow" id="showcase-tech-list">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 6 — Development Journey -->
+            <section class="sc-section sc-journey reveal-on-scroll" id="showcase-journey">
+                <div class="sc-container">
+                    <div class="sc-center-header">
+                        <span class="sc-section-label">06 // THE ROADMAP</span>
+                        <h2 class="sc-section-title">Development Journey</h2>
+                    </div>
+                    <div class="sc-timeline-wrapper">
+                        <div class="sc-timeline-bar"></div>
+                        <div class="sc-timeline" id="showcase-timeline">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 7 — Team Members -->
+            <section class="sc-section sc-team-section reveal-on-scroll" id="showcase-team-section">
+                <div class="sc-container">
+                    <div class="sc-center-header">
+                        <span class="sc-section-label">07 // THE BUILDERS</span>
+                        <h2 class="sc-section-title">Meet the Team</h2>
+                    </div>
+                    <div class="sc-team-grid" id="showcase-team-list">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 8 — Challenges & Learnings -->
+            <section class="sc-section sc-challenges-section reveal-on-scroll" id="showcase-challenges-section">
+                <div class="sc-container">
+                    <div class="sc-center-header">
+                        <span class="sc-section-label">08 // BEHIND THE SCENES</span>
+                        <h2 class="sc-section-title">Challenges & Learnings</h2>
+                    </div>
+                    <div class="sc-challenges-layout" id="showcase-challenges-list">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Final Section -->
+            <section class="sc-section sc-cta reveal-on-scroll">
+                <div class="sc-container">
+                    <div class="sc-cta-box">
+                        <h2 class="sc-cta-title">Interested in this project?</h2>
+                        <p class="sc-cta-text">Let's build something exceptional together, or explore the source repository.</p>
+                        <div class="sc-cta-actions">
+                            <a href="#" target="_blank" class="sc-btn sc-btn-primary" id="showcase-cta-github">
+                                <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                                View GitHub
+                            </a>
+                            <a href="#" target="_blank" class="sc-btn sc-btn-secondary" id="showcase-cta-demo">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                                Live Demo
+                            </a>
+                            <button class="sc-btn sc-btn-tertiary" id="showcase-cta-back">
+                                Back to Projects
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Image Lightbox Modal for Gallery screenshots -->
+    <div id="showcase-lightbox" class="sc-lightbox" role="dialog" aria-hidden="true">
+        <div class="sc-lightbox-backdrop"></div>
+        <button class="sc-lightbox-close" id="sc-lightbox-close" aria-label="Close lightbox">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+        <div class="sc-lightbox-content">
+            <img id="sc-lightbox-img" src="" alt="Enlarged screenshot">
+        </div>
+    </div>
+
+    <!-- Main JavaScript Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
